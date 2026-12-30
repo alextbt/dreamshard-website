@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DreamShard</title>
+<meta name="claude:search" content="Site officiel de DreamShard, un RPG au tour par tour en pixel art et 2D-HD. On y découvre un aperçu du jeu, un combat à essayer, la feuille de route, la bêta et une FAQ. Fond très sombre, cristal violet, images du jeu. Official game website, landing page, indie JRPG, in French and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DreamShard, un RPG au tour par tour en 2D-HD. Le jour, un quotidien ordinaire. La nuit, des rêves un peu trop réels.">
+<meta property="og:title" content="DreamShard">
+<meta property="og:description" content="A turn-based 2D-HD RPG. By day, an ordinary life. By night, dreams that feel a little too real.">
+<meta property="og:type" content="website">
+<!-- Une fois le site en ligne, mettre ici l’adresse complète : https://…/img/share.jpg -->
+<meta property="og:image" content="img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/shard.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body data-world="awake">
+<header>
+<a class="home" href="#top"><img src="img/shard.png" alt="" width="96" height="96">DreamShard</a>
+<nav>
+<a href="#story"><span lang="fr">Aperçu</span><span lang="en">Preview</span></a><a href="#combat"><span lang="fr">Combat</span><span lang="en">Combat</span></a><a href="#road"><span lang="fr">Roadmap</span><span lang="en">Roadmap</span></a><a href="#beta"><span lang="fr">Bêta</span><span lang="en">Beta</span></a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+</nav>
+<button id="lang" type="button"><span lang="fr" aria-label="Switch to English">EN</span><span lang="en" aria-label="Passer en français">FR</span></button>
+</header>
+<main>
+<section id="top" class="hero">
+<img class="stone" src="img/stone.webp" alt="" width="1920" height="1080">
+<div>
+<h1><span id="logo" role="img" aria-label="DreamShard"></span></h1>
+<p class="lead" lang="fr">Un RPG au tour par tour, entre un quotidien ordinaire et des rêves un peu trop réels.</p>
+<p class="lead" lang="en">A turn-based RPG, between an ordinary life and dreams that feel a little too real.</p>
+<p class="go"><a class="btn" href="#beta"><span lang="fr">Où en est la bêta</span><span lang="en">Beta status</span></a><a class="link" href="#combat"><span lang="fr">Essayer une parade</span><span lang="en">Try a parry</span></a></p>
+</div>
+</section>
+
+<section id="story" class="world">
+<div class="view">
+<img class="day" src="img/bedroom.webp" alt="" width="1600" height="900">
+<img class="night" src="img/vista.webp" alt="" width="1920" height="1080">
+<div class="lid up"></div><div class="lid down"></div>
+<button id="sleep" class="btn" type="button" aria-pressed="false"><span class="day"><span lang="fr">S’endormir</span><span lang="en">Fall asleep</span></span><span class="night"><span lang="fr">Se réveiller</span><span lang="en">Wake up</span></span></button>
+</div>
+<div class="wrap two">
+<div class="day"><h2 lang="fr">Le jour, rien ne sort de l’ordinaire</h2>
+<h2 lang="en">By day, nothing out of the ordinary</h2></div>
+<div class="night"><h2 lang="fr">La nuit, c’est autre chose</h2>
+<h2 lang="en">By night, it is another matter</h2></div>
+<div><p lang="fr">DreamShard est un jeu indépendant en 2D-HD : des personnages en pixel art dans des décors en relief, avec de vraies lumières. Le prologue est en cours de développement sur Godot.</p>
+<p lang="en">DreamShard is an independent 2D-HD game: pixel art characters inside three-dimensional sets with real lighting. The prologue is currently being developed in Godot.</p></div>
+</div>
+</section>
+
+<section id="combat">
+<div class="wrap">
+<div class="head"><h2 lang="fr">Le tour par tour, sans jamais lâcher les commandes</h2>
+<h2 lang="en">Turn-based, with your hands on the controls</h2>
+<p lang="fr">Quand un ennemi attaque, tu peux parer, esquiver ou bloquer. Essaie : pare les trois lances de ce pion juste avant l’impact.</p>
+<p lang="en">When an enemy strikes, you can parry, dodge or block. Try it: parry this pawn’s three lances right before they land.</p></div>
+<div class="duel" id="duel">
+<i class="spr" id="dsol"></i>
+<i class="spr" id="dfx" hidden></i>
+<i class="spr" id="dpawn"></i>
+<i id="dlance" hidden></i><i id="dring" hidden></i>
+<p id="dsay" role="status"></p>
+<button id="parry" class="btn" type="button"><span lang="fr">Affronter le pion</span><span lang="en">Face the pawn</span></button>
+</div>
+<p class="note" lang="fr">Mêmes délais que dans le jeu : 0,16 seconde pour une parade, 0,06 pour une parade parfaite. Barre d’espace, Entrée, clic ou toucher.</p>
+<p class="note" lang="en">Same timing as the game: 0.16 seconds for a parry, 0.06 for a perfect one. Space bar, Enter, click or tap.</p>
+<div class="shots">
+<figure><img src="img/battle-sol.webp" alt="" width="1600" height="900" loading="lazy">
+<figcaption><h3><span lang="fr">Lucidité et chaos</span><span lang="en">Lucidity and chaos</span></h3><p lang="fr">Une jauge penche d’un côté ou de l’autre selon tes choix. Le chaos rend certains coups redoutables, la lucidité en sert d’autres.</p>
+<p lang="en">A gauge leans one way or the other with your choices. Chaos makes some blows fearsome, lucidity serves others.</p></figcaption></figure>
+<figure><img src="img/battle-rei.webp" alt="" width="1600" height="900" loading="lazy">
+<figcaption><h3><span lang="fr">Un geste par compétence</span><span lang="en">A gesture for every skill</span></h3><p lang="fr">Charger, viser, marteler, relâcher au bon moment : chaque attaque se joue avec ses propres touches. Et qui est assez rapide agit plusieurs fois par tour.</p>
+<p lang="en">Charge, aim, mash, let go at the right moment: each attack is played with its own inputs. And if you are fast enough, you act several times a turn.</p></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="places">
+<div class="wrap bar"><h2 lang="fr">Quelques lieux du prologue</h2>
+<h2 lang="en">A few places in the prologue</h2>
+<p><button id="prev" class="btn" type="button" aria-label="Précédent / Previous">‹</button><button id="next" class="btn" type="button" aria-label="Suivant / Next">›</button></p></div>
+<ul id="reel" tabindex="0" aria-label="Images">
+<li><img src="img/town.webp" alt="" width="1600" height="900" loading="lazy"><h3><span lang="fr">La rue du matin</span><span lang="en">The morning street</span></h3></li>
+<li><img src="img/school.webp" alt="" width="1600" height="900" loading="lazy"><h3><span lang="fr">Le lycée</span><span lang="en">The high school</span></h3></li>
+<li><img src="img/cave.webp" alt="" width="1600" height="900" loading="lazy"><h3><span lang="fr">La grotte de cristal</span><span lang="en">The crystal cave</span></h3></li>
+<li><img src="img/plain.webp" alt="" width="1600" height="900" loading="lazy"><h3><span lang="fr">La plaine de verre</span><span lang="en">The glass plain</span></h3></li>
+<li><img src="img/outpost.webp" alt="" width="1600" height="900" loading="lazy"><h3><span lang="fr">L’avant-poste</span><span lang="en">The outpost</span></h3></li>
+</ul>
+<p class="note wrap" lang="fr">Images prises dans la version actuelle du jeu. Une partie des dessins est encore provisoire.</p>
+<p class="note wrap" lang="en">Images taken from the current build. Some of the art is still placeholder.</p>
+</section>
+
+<section id="road">
+<div class="wrap">
+<div class="head"><h2 lang="fr">La route jusqu’à Steam</h2>
+<h2 lang="en">The road to Steam</h2>
+<p lang="fr">Les dates sont des objectifs et peuvent bouger avec le développement.</p>
+<p lang="en">Dates are targets and may shift as development goes on.</p></div>
+<ol>
+<li class="done"><b class="st"><span lang="fr">Fait</span><span lang="en">Done</span></b><h3><span lang="fr">Un début jouable</span><span lang="en">A playable opening</span></h3><p lang="fr">L’écran titre, la maison, la rue et les premiers combats.</p>
+<p lang="en">The title screen, the house, the street and the first fights.</p></li>
+<li class="done"><b class="st"><span lang="fr">Fait</span><span lang="en">Done</span></b><h3><span lang="fr">16 scènes sur 19</span><span lang="en">16 scenes out of 19</span></h3><p lang="fr">Les scènes principales du prologue s’enchaînent, du réveil jusqu’aux trois dernières scènes. Elles restent à peaufiner.</p>
+<p lang="en">The prologue’s main scenes play back to back, from waking up to the last three scenes. They still need polish.</p></li>
+<li class="now"><b class="st"><span lang="fr">En cours</span><span lang="en">In progress</span></b><h3><span lang="fr">Finir le prologue</span><span lang="en">Finish the prologue</span></h3><p lang="fr">Les trois dernières scènes principales, puis les lieux cachés qui manquent.</p>
+<p lang="en">The last three main scenes, then the hidden places still missing.</p><i class=pawn aria-hidden=true></i></li>
+<li class="next"><b class="st"><span lang="fr">Mi-janvier</span><span lang="en">Mid-January</span></b><h3><span lang="fr">Sortie de DreamShard en version bêta (0.0.1)</span><span lang="en">DreamShard beta release (0.0.1)</span></h3><p lang="fr">Une démo jouable gratuite sera disponible et téléchargeable sur ce site.</p>
+<p lang="en">A free playable demo will be available to download on this site.</p></li>
+<li class="next"><b class="st"><span lang="fr">Fin février</span><span lang="en">Late February</span></b><h3><span lang="fr">Sortie du prologue de DreamShard (0.1)</span><span lang="en">DreamShard prologue release (0.1)</span></h3><p lang="fr">Entièrement jouable, il sera disponible sur ce site.</p>
+<p lang="en">Fully playable, it will be available on this site.</p></li>
+<li class="next"><b class="st"><span lang="fr">Courant mars</span><span lang="en">During March</span></b><h3><span lang="fr">Correctifs et mises à jour mineures</span><span lang="en">Fixes and minor updates</span></h3><p lang="fr">Suivant le retour joueur, le jeu continuera d’être peaufiné.</p>
+<p lang="en">The game will keep being polished, following player feedback.</p></li>
+<li class="next"><b class="st"><span lang="fr">Courant fin 2027</span><span lang="en">Late 2027</span></b><h3><span lang="fr">Mises à jour majeures</span><span lang="en">Major updates</span></h3><p lang="fr">Sortie de la version 0.2 et suivantes, ajoutant la traduction en français, des améliorations pour la qualité de vie du jeu, du nouveau contenu caché et plus encore...</p>
+<p lang="en">Release of version 0.2 and beyond, adding the French translation, quality-of-life improvements, new hidden content and more...</p></li>
+<li class="next"><b class="st"><span lang="fr">Hiver 2028</span><span lang="en">Winter 2028</span></b><h3><span lang="fr">Sortie du 1er Acte de DreamShard</span><span lang="en">DreamShard Act 1 release</span></h3><p lang="fr">Publication sur Steam selon l’avancement du jeu.</p>
+<p lang="en">Steam release depending on how the game progresses.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="beta">
+<div class="wrap">
+<div><h2 lang="fr">La bêta se téléchargera ici</h2>
+<h2 lang="en">The beta will be downloadable here</h2>
+<div id="closed"><p lang="fr">Elle arrive mi-janvier, avec une démo jouable gratuite. Le prologue complet suivra fin février, au même endroit.</p>
+<p lang="en">It arrives mid-January, with a free playable demo. The full prologue follows in late February, in the same place.</p>
+<p><button class="btn" type="button" disabled><span lang="fr">Téléchargement bientôt disponible</span><span lang="en">Download not available yet</span></button></p></div>
+<div id="open" hidden><p lang="fr">La bêta est ouverte. Télécharge gratuitement la version en cours.</p>
+<p lang="en">The beta is open. Download the current version for free.</p><p class="go" id="downloads"></p><p class="note" id="proof"></p></div>
+<p class="go" id="links"></p></div>
+<dl>
+<div><dt><span lang="fr">Démo 0.0.1</span><span lang="en">Demo 0.0.1</span></dt><dd><span lang="fr">Mi-janvier</span><span lang="en">Mid-January</span></dd></div>
+<div><dt><span lang="fr">Prologue 0.1</span><span lang="en">Prologue 0.1</span></dt><dd><span lang="fr">Fin février</span><span lang="en">Late February</span></dd></div>
+<div><dt><span lang="fr">Durée du prologue</span><span lang="en">Prologue length</span></dt><dd><span lang="fr">Quelques heures</span><span lang="en">A few hours</span></dd></div>
+<div><dt><span lang="fr">Langue</span><span lang="en">Language</span></dt><dd><span lang="fr">Anglais, puis français</span><span lang="en">English, then French</span></dd></div>
+<div><dt><span lang="fr">Commandes</span><span lang="en">Controls</span></dt><dd><span lang="fr">Clavier et manette</span><span lang="en">Keyboard and controller</span></dd></div>
+<div><dt><span lang="fr">Prix</span><span lang="en">Price</span></dt><dd><span lang="fr">Gratuit</span><span lang="en">Free</span></dd></div>
+</dl>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap two">
+<h2 lang="fr">Questions fréquentes</h2>
+<h2 lang="en">Frequently asked questions</h2>
+<div>
+<details open><summary><span lang="fr">Quand sort la bêta ?</span><span lang="en">When is the beta coming out?</span></summary><p lang="fr">Mi-janvier, en version 0.0.1, sous la forme d’une démo jouable. Le prologue complet suit fin février, en version 0.1.</p>
+<p lang="en">Mid-January, as version 0.0.1, in the form of a playable demo. The full prologue follows in late February, as version 0.1.</p></details>
+<details><summary><span lang="fr">Comment aurai-je le jeu ?</span><span lang="en">How will I get the game?</span></summary><p lang="fr">La démo puis le prologue se téléchargeront ici, dans la section « Bêta ». La publication sur Steam est prévue plus tard, avec le premier acte.</p>
+<p lang="en">The demo and then the prologue will be downloadable here, in the “Beta” section. The Steam release is planned for later, with the first act.</p></details>
+<details><summary><span lang="fr">Le jeu est-il gratuit ?</span><span lang="en">Is the game free?</span></summary><p lang="fr">Oui, la démo et le prologue sont gratuits. Pour jouer au-delà du prologue, il faudra acheter le jeu complet. Son prix n’est pas encore fixé.</p>
+<p lang="en">Yes, the demo and the prologue are free. To play beyond the prologue, you will need to buy the full game. Its price has not been set yet.</p></details>
+<details><summary><span lang="fr">Combien de temps dure le prologue ?</span><span lang="en">How long is the prologue?</span></summary><p lang="fr">Quelques heures de jeu.</p>
+<p lang="en">A few hours of play.</p></details>
+<details><summary><span lang="fr">Sur quelles machines ?</span><span lang="en">Which platforms?</span></summary><p lang="fr">Le jeu est développé sur PC avec Godot, et se joue au clavier ou à la manette. La liste exacte des systèmes et la configuration demandée seront publiées avec la bêta.</p>
+<p lang="en">The game is developed on PC with Godot, and plays with a keyboard or a controller. The exact list of systems and the requirements will be published with the beta.</p></details>
+<details><summary><span lang="fr">En quelle langue ?</span><span lang="en">Which languages?</span></summary><p lang="fr">En anglais d’abord. La traduction française arrive avec les mises à jour majeures, courant fin 2027.</p>
+<p lang="en">English first. The French translation comes with the major updates, in late 2027.</p></details>
+<details><summary><span lang="fr">Le jeu aborde-t-il des sujets difficiles ?</span><span lang="en">Does the game deal with difficult subjects?</span></summary><p lang="fr">Oui : le deuil, la famille, l’addiction et la santé mentale, avec des passages de cauchemar. Une liste plus précise accompagnera la bêta.</p>
+<p lang="en">Yes: grief, family, addiction and mental health, with nightmare sequences. A more detailed list will come with the beta.</p></details>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap two">
+<div><h2 lang="fr">Écrire au studio</h2>
+<h2 lang="en">Write to the studio</h2>
+<p lang="fr">Une question, un bug, un retour sur le jeu ? Le bouton ouvre ton application de mail avec le message déjà rempli.</p>
+<p lang="en">A question, a bug, some feedback? The button opens your mail app with the message already filled in.</p>
+<p lang="fr">Tu peux aussi écrire directement à cette adresse :</p>
+<p lang="en">You can also write directly to this address:</p>
+<p class="mail"><a id="address" href="#contact"></a> <button id="copy" type="button"><span lang="fr">Copier</span><span lang="en">Copy</span></button></p></div>
+<form id="write">
+<label for="subject"><span lang="fr">Sujet</span><span lang="en">Subject</span></label><input id="subject" name="subject" type="text" maxlength="120" required>
+<label for="message">Message</label><textarea id="message" name="message" rows="6" maxlength="1500" required></textarea>
+<button class="btn" type="submit"><span lang="fr">Préparer le mail</span><span lang="en">Prepare the email</span></button>
+<p id="told" class="note" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<p><b>DreamShard</b> <span lang="fr">Un jeu indépendant, en développement.</span><span lang="en">An independent game, in development.</span></p>
+<p><span lang="fr">Fait avec Godot. Polices Jersey 15 et Alegreya Sans, sous licence OFL.</span><span lang="en">Made with Godot. Jersey 15 and Alegreya Sans typefaces, under the OFL licence.</span><br><span lang="fr">Hébergement : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</span><span lang="en">Hosted by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA.</span> <a href="#top"><span lang="fr">Haut de page</span><span lang="en">Back to top</span></a></p>
+</div></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
