@@ -1,0 +1,9 @@
+{
+  // Site statique : aucun build, Cloudflare publie les fichiers de ce dossier tels quels.
+  "name": "dreamshard-website",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
